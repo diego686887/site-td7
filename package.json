@@ -1,0 +1,25 @@
+{
+  "name": "td7-site",
+  "version": "1.0.0",
+  "description": "Site oficial da TROPA DO 7",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/main.js",
+    "migrate": "node --env-file-if-exists=.env scripts/migrate.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource/big-shoulders-display": "^5.3.1",
+    "discord.js": "^14.29.0",
+    "express": "^5.3.0"
+  },
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.13"
+  }
+}

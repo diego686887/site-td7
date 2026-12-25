@@ -1,0 +1,30 @@
+# Configuração para a Cloady (plano grátis: 0.5 vCPU, 1 GB RAM, 5 GB disco).
+# Os segredos NÃO ficam aqui: eles vão em Settings > Environment no painel.
+services:
+  td7:
+    build: .
+    restart: unless-stopped
+    ports:
+      - 3000
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      DATABASE_PATH: /data/td7.sqlite
+      SEED_DATABASE_PATH: /app/seed/td7.sqlite
+      TRUST_PROXY: "true"
+      BOT_ENABLED: "true"
+      DISCORD_CLIENT_ID: ${DISCORD_CLIENT_ID}
+      DISCORD_CLIENT_SECRET: ${DISCORD_CLIENT_SECRET}
+      DISCORD_BOT_TOKEN: ${DISCORD_BOT_TOKEN}
+    volumes:
+      - data:/data
+    deploy:
+      resources:
+        reservations:
+          cpus: 0.5
+          memory: 1G
+
+volumes:
+  data:
+    driver_opts:
+      size: 1Gi
